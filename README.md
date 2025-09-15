@@ -1,48 +1,69 @@
-# C++ Snake (SFML) — Starter Project
+# Snake Game in Modern C++
 
-A minimal, modern C++20 Snake game using SFML, CMake, and vcpkg (manifest mode). Perfect for your first C++ + graphics project.
+A simple implementation of the classic Snake game to practice C++ development with [SFML 3](https://www.sfml-dev.org/).
+The project is written in **C++20**, uses **CMake** for builds, and manages dependencies via **vcpkg**.
+Unit tests are provided using **Catch2**.
 
-## 1) Install tools (Windows 10/11)
+## Features
 
-1. **CLion** (via JetBrains Toolbox recommended).
-2. **Build tools** (pick one):
-   - **Option A (recommended):** Visual Studio **Build Tools** (MSVC) — during install, select "Desktop development with C++".
-   - **Option B:** MSYS2 + `mingw-w64`. Install MSYS2, then in MSYS2 shell: `pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain`.
-3. **Git** (if not already installed).
-4. **vcpkg** (package manager):
-   ```bash
-   git clone https://github.com/microsoft/vcpkg
-   cd vcpkg
-   # Windows PowerShell:
-   .\bootstrap-vcpkg.bat
-   # (Optional) User-wide integration:
-   .\vcpkg integrate install
-   ```
+- Classic Snake gameplay:
+   - Move with arrow keys or WASD
+   - Eat food to grow longer
+   - Colliding with walls or the snake itself resets the game
+- Separation of concerns:
+   - `Snake` class → movement and collision logic
+   - `Game` class → rendering, input, and main loop
+- Unit tests (Catch2) for core logic
+- Cross-platform build system (CMake + vcpkg)
 
-## 2) Open in CLion
+## Build Instructions
 
-1. **File → Open...** and select this folder.
-2. Go to **File → Settings → Build, Execution, Deployment → Toolchains**:
-   - Choose **Visual Studio** (for MSVC) or **MinGW** (for MSYS2). Make sure CMake, Ninja, and debugger are detected.
-3. Go to **Settings → CMake → CMake options** and set the vcpkg toolchain file, e.g.:
-   ```
-   -DCMAKE_TOOLCHAIN_FILE=C:/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake
-   ```
-4. Select the **Debug** profile, click **Reload CMake Project**.
-   - vcpkg will auto-install the dependencies declared in `vcpkg.json` (`sfml`, `fmt`, `catch2`).
-5. Choose target **cpp_snake** and press **Run** ▶️.
-   - To run tests, choose target **tests** or run `ctest` from the build dir.
+### Prerequisites
+- C++20 capable compiler (MSVC, Clang, or GCC)
+- [CMake](https://cmake.org/) (≥ 3.22)
+- [vcpkg](https://github.com/microsoft/vcpkg)
 
-## 3) Controls
+### Clone and Setup
+```bash
+git clone https://github.com/<yourusername>/snake-cpp
+git clone https://github.com/microsoft/vcpkg
 
-- Arrow keys or WASD to change direction.
-- ESC to quit.
-- Snake grows when eating food; game resets on collision.
+# bootstrap vcpkg
+cd vcpkg
+./bootstrap-vcpkg.bat   # or .sh on Linux/macOS
+```
 
-## 4) Notes
+### Configure and Build
+```bash
+cmake -S snake-cpp -B snake-cpp/build   -DCMAKE_TOOLCHAIN_FILE=../vcpkg/scripts/buildsystems/vcpkg.cmake   -DVCPKG_TARGET_TRIPLET=x64-windows -G Ninja
 
-- If Windows can't find SFML DLLs at runtime: Run from CLion (it sets PATH) or add `<vcpkg>/installed/<triplet>/bin` to your PATH.
-- macOS: Install Xcode Command Line Tools, then use vcpkg the same way; in CLion use the **Apple Clang** toolchain.
-- Linux: Install `build-essential` or equivalent, then use vcpkg; in CLion select **System** toolchain.
+cmake --build snake-cpp/build
+```
 
-Happy hacking!
+### Run
+```bash
+./snake-cpp/build/cpp_snake
+```
+
+**Controls:**
+- **WASD / Arrows** – Move the snake
+- **Esc** – Quit the game
+
+## Tests
+```bash
+cd snake-cpp/build
+ctest --output-on-failure
+```
+
+Unit tests verify snake movement, growth, and collision detection.
+
+## Project Structure
+```
+src/
+  Game.cpp / Game.hpp    # Rendering, input, and main loop
+  Snake.cpp / Snake.hpp  # Snake logic
+tests/
+  test_snake.cpp         # Unit tests
+CMakeLists.txt           # Build configuration
+vcpkg.json               # Dependencies (SFML, fmt, Catch2)
+```
