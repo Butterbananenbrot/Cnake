@@ -25,7 +25,7 @@ Unit tests are provided using **Catch2**.
 
 ### Clone and Setup
 ```bash
-git clone https://github.com/<yourusername>/snake-cpp
+git clone https://github.com/Butterbananenbrot/Cnake
 git clone https://github.com/microsoft/vcpkg
 
 # bootstrap vcpkg
