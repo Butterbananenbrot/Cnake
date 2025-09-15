@@ -1,0 +1,18 @@
+# Build artifacts
+build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+*.obj
+*.o
+*.exe
+*.pdb
+*.ilk
+*.dll
+*.lib
+*.a
+*.dylib
+*.so
+*.vcxproj*
+/.idea/
+/.vscode/
